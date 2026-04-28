@@ -94,3 +94,34 @@ async function fetchListOfImages() {
   }
 }
 
+
+// =====================
+// DOM IMAGE ELEMENT CREATION
+// ! TEST -> 
+// =====================
+function createImgElement(image, DOMElement) {
+  const fragment = document.createDocumentFragment();
+
+  const figure = document.createElement('figure');
+  figure.classList.add('viewer__image-wrapper');
+
+  const caption = document.createElement('figcaption');
+  caption.classList.add('viewer__caption');
+  caption.textContent = `Image Author, ${image.author}`;
+
+  const img = document.createElement('img');
+  img.classList.add('viewer__image');
+  img.src = `https://picsum.photos/id/${id}/500.webp`;
+  img.alt = `${image.author}`;
+  const srcsetArray = [400, 800, 1200, 1600].map((w) => {
+    const h = Math.round((w / 16) * 9);
+    return `https://picsum.photos/id/${item.id}/${w}/${h}.webp ${w}w`;
+  });
+  img.srcset = srcsetArray.join(', ');
+  img.sizes = `(min-width: 1200px) 1600px, (min-width: 800px) 1200px, (min-width: 400px) 800px, 100vw`;
+
+  figure.appendChild(img);
+  figure.appendChild(caption);
+  fragment.appendChild(figure);
+  DOMElement.appendChild(fragment);
+}

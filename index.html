@@ -2,37 +2,137 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>Image Collections App</title>
+    <style>
+      .app__header {
+        margin: auto;
+      }
+      .header__title {
+        text-align: center;
+      }
+      
+      .app__main {
+        display: flex;
+        flex-direction: row-reverse;
+        justify-content: center;
+      }
+
+      .app__footer {
+        margin: auto;
+      }
+      .footer__text {
+        text-align: center;
+      }
+    </style>
   </head>
+
   <body>
-    <header></header>
-    <main>
-      <section class="section-1">
-        <section class="section-2">
-          <form action="#" method="post">
-            <input type="email" name="" id="" />
-            <input type="text" name="" id="" />
-            <button type="submit">Create</button>
-          </form>
-          <div class="collections"></div>
+    <!-- App Root -->
+    <div class="app">
+      <!-- Header -->
+      <header class="app__header header">
+        <h1 class="header__title">Image Collections</h1>
+      </header>
+
+      <!-- Main Content -->
+      <main class="app__main main">
+        <!-- Image Viewer Block -->
+        <section class="viewer">
+          <div class="viewer__container">
+            <!-- Dynamically injected main image -->
+            <figure class="viewer__image-wrapper">
+              <img
+                src="https://picsum.photos/id/227/250"
+                alt="Selected image"
+                class="viewer__image"
+              />
+              <figcaption class="viewer__caption">
+                Image author / description
+              </figcaption>
+            </figure>
+          </div>
         </section>
 
-        <section class="section-3">
-          <div class="main-image-viewer">
-            <div class="navigation-buttons">
-              <div class="previous"></div>
-              <div class="add"></div>
-              <div class="next"></div>
-            </div>
+        <!-- Collections Block -->
+        <section class="collections">
+          <!-- Form Block -->
+          <div class="collections__form-wrapper">
+            <form
+              class="form form--collection"
+              novalidate
+            >
+              <fieldset class="form__fieldset">
+                <legend class="form__legend">Create Collection</legend>
+
+                <!-- Email Field -->
+                <div class="form__group">
+                  <label
+                    for="email"
+                    class="form__label"
+                    >Email address</label
+                  >
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    class="form__input"
+                    placeholder="you@example.com"
+                    required
+                    autocomplete="email"
+                  />
+                  <span
+                    class="form__error"
+                    aria-live="polite"
+                  ></span>
+                </div>
+                <!-- Submit -->
+                <div class="form__actions">
+                  <button
+                    type="submit"
+                    class="form__button"
+                  >
+                    Create Collection
+                  </button>
+                </div>
+              </fieldset>
+            </form>
           </div>
-          <div class="author-container">
-            <p>Author, <span class="author-name"></span></p>
+
+          <!-- Collections List -->
+          <div class="collections__list">
+            <!-- Single Collection (mocked structure for JS rendering) -->
+            <article class="collection">
+              <header class="collection__header">
+                <h2 class="collection__title">user@email.com</h2>
+              </header>
+
+              <!-- Images Grid -->
+              <div class="collection__images">
+                <!-- Dynamically injected image item -->
+                <figure class="collection__image-item">
+                  <img
+                    src="https://picsum.photos/id/237/250"
+                    alt="Collection image"
+                    class="collection__image"
+                  />
+                  <figcaption class="collection__caption">Author</figcaption>
+                </figure>
+              </div>
+            </article>
           </div>
         </section>
-      </section>
-    </main>
-    <footer></footer>
-    <script src="main.js"></script>
+      </main>
+
+      <!-- Footer -->
+      <footer class="app__footer footer">
+        <p class="footer__text">© 2026 Image App</p>
+      </footer>
+    </div>
+
+    <script src="js/main.js"></script>
   </body>
 </html>
