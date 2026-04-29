@@ -8,6 +8,9 @@
     />
     <title>Image Collections App</title>
     <style>
+      body {
+        background-color: #646464;
+      }
       .app__header {
         margin: auto;
       }
@@ -19,6 +22,42 @@
         display: flex;
         flex-direction: row-reverse;
         justify-content: center;
+      }
+      .collections {
+        flex: 0 0 550px;
+      }
+      .collection {
+        border: 2px solid #2594d4;
+        margin: 1rem;
+      }
+      .collections__list {
+        display: flex;
+        flex-direction: column;
+        border: 2px solid #ccc;
+        min-height: 115px;
+        margin-block-start: 1rem;
+      }
+      .collection__images {
+        display: flex;
+        flex-direction: row-reverse;
+        flex-wrap: nowrap;
+        overflow: hidden;
+        border: 2px solid black;
+        margin: .5rem;
+      }
+      .viewer {
+        float: 0 0 550px;
+      }
+      .viewer__image-wrapper {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .viewer__navigation {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        justify-content: space-evenly;
       }
 
       .app__footer {
@@ -46,7 +85,7 @@
             <!-- Dynamically injected main image -->
             <figure class="viewer__image-wrapper">
               <img
-                src="https://picsum.photos/id/227/250"
+                src="https://picsum.photos/id/227/500.webp"
                 alt="Selected image"
                 class="viewer__image"
               />
@@ -54,6 +93,11 @@
                 Image author / description
               </figcaption>
             </figure>
+          </div>
+          <div class="viewer__navigation">
+            <div class="viewer__navigation-btn"><button class="previous-btn">&lt;&lt;</button></div>
+            <div class="viewer__navigation-btn"><button class="assign-btn">Assign</button></div>
+            <div class="viewer__navigation-btn"><button class="next-btn">&gt;&gt;</button></div>
           </div>
         </section>
 
@@ -104,32 +148,13 @@
 
           <!-- Collections List -->
           <div class="collections__list">
-            <!-- Single Collection (mocked structure for JS rendering) -->
-            <article class="collection">
-              <header class="collection__header">
-                <h2 class="collection__title">user@email.com</h2>
-              </header>
-
-              <!-- Images Grid -->
-              <div class="collection__images">
-                <!-- Dynamically injected image item -->
-                <figure class="collection__image-item">
-                  <img
-                    src="https://picsum.photos/id/237/250"
-                    alt="Collection image"
-                    class="collection__image"
-                  />
-                  <figcaption class="collection__caption">Author</figcaption>
-                </figure>
-              </div>
-            </article>
           </div>
         </section>
       </main>
 
       <!-- Footer -->
       <footer class="app__footer footer">
-        <p class="footer__text">© 2026 Image App</p>
+        <p class="footer__text">Image App</p>
       </footer>
     </div>
 
