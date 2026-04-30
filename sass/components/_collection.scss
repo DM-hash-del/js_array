@@ -1,0 +1,55 @@
+@use "../abstracts" as ab;
+@use "sass:color";
+
+.collection {
+  border-bottom: 10px groove ab.$color-8;
+
+  &__header {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 15px;
+  }
+
+  &__title {
+    flex: 0 1 200px;
+  }
+
+  &__status {
+    display: flex;
+    flex-direction: row-reverse;
+    gap: 1rem;
+    min-width: 120px;
+    & > span {
+      min-width: 55px;
+    }
+  }
+
+  &__delete-collection-btn {
+    font-size: .825rem;
+    font-weight: bold;
+    text-transform: uppercase;
+  }
+
+  &__images {
+    display: grid;
+    gap: 1rem;
+    grid-auto-flow: column;
+    grid-auto-columns: 150px;
+    overflow-x: scroll;
+    scroll-snap-type: x proximity;
+
+    border: 2px solid black;
+    margin: 0.5rem;
+    & > * {
+      scroll-snap-align: center;
+    }
+  }
+
+  &__image-item {
+    display: flex;
+    flex-direction: column;
+  }
+}

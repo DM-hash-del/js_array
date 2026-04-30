@@ -6,47 +6,26 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0"
     />
+    <link
+      rel="stylesheet"
+      href="css/main.css"
+    />
     <title>Image Collections App</title>
     <style>
-      body {
-        background-color: #646464;
-      }
-      .app__header {
-        margin: auto;
-      }
-      .header__title {
-        text-align: center;
-      }
-      
       .app__main {
         display: flex;
         flex-direction: row-reverse;
         justify-content: center;
       }
+
       .collections {
-        flex: 0 0 550px;
+        min-width: 550px;
+        max-width: 550px;
       }
-      .collection {
-        border: 2px solid #2594d4;
-        margin: 1rem;
-      }
-      .collections__list {
-        display: flex;
-        flex-direction: column;
-        border: 2px solid #ccc;
-        min-height: 115px;
-        margin-block-start: 1rem;
-      }
-      .collection__images {
-        display: flex;
-        flex-direction: row-reverse;
-        flex-wrap: nowrap;
-        overflow: hidden;
-        border: 2px solid black;
-        margin: .5rem;
-      }
+
       .viewer {
-        float: 0 0 550px;
+        min-width: 550px;
+        max-width: 550px;
       }
       .viewer__image-wrapper {
         display: flex;
@@ -95,9 +74,15 @@
             </figure>
           </div>
           <div class="viewer__navigation">
-            <div class="viewer__navigation-btn"><button class="previous-btn">&lt;&lt;</button></div>
-            <div class="viewer__navigation-btn"><button class="assign-btn">Assign</button></div>
-            <div class="viewer__navigation-btn"><button class="next-btn">&gt;&gt;</button></div>
+            <div class="viewer__navigation-btn">
+              <button class="previous-btn riser-btn">&lt;&lt;</button>
+            </div>
+            <div class="viewer__navigation-btn">
+              <button class="assign-btn riser-btn">Assign</button>
+            </div>
+            <div class="viewer__navigation-btn">
+              <button class="next-btn riser-btn">&gt;&gt;</button>
+            </div>
           </div>
         </section>
 
@@ -137,9 +122,9 @@
                 <div class="form__actions">
                   <button
                     type="submit"
-                    class="form__button"
+                    class="form__button riser-btn"
                   >
-                    Create Collection
+                    <span>Create Collection</span>
                   </button>
                 </div>
               </fieldset>
@@ -147,8 +132,7 @@
           </div>
 
           <!-- Collections List -->
-          <div class="collections__list">
-          </div>
+          <div class="collections__list"></div>
         </section>
       </main>
 

@@ -1,0 +1,61 @@
+@use "../abstracts" as ab;
+@use "sass:color";
+
+body {
+  background-color: #646464;
+}
+.app__header {
+  margin: auto;
+}
+.header__title {
+  text-align: center;
+}
+
+.collections {
+  border-left: 10px double ab.$color-8;
+  border-top: 10px double ab.$color-8;
+  border-bottom: 10px double ab.$color-8;
+  border-top-left-radius: 1rem;
+  border-bottom-left-radius: 1rem;
+  corner-right-shape: squircle;
+  background-color: color.adjust(ab.$color-5, $lightness: -20%);
+  box-shadow: 0 0 0 5px color.adjust(ab.$color-8, $lightness: -15%);
+}
+
+.viewer {
+  padding: 7px;
+  border-left: none;
+  border-right: 10px double ab.$color-8;
+  border-top: 10px double ab.$color-8;
+  border-bottom: 10px double ab.$color-8;
+  border-top-right-radius: 1rem;
+  border-bottom-right-radius: 1rem;
+  corner-right-shape: squircle;
+  background-color: color.adjust(ab.$color-5, $lightness: -20%);
+  box-shadow: 5px 0 0 5px color.adjust(ab.$color-8, $lightness: -15%);
+  &__container {
+    padding: 10px;
+  }
+  &__image-wrapper {
+    & > img {
+      border: 6px double color.adjust(ab.$color-8, $lightness: -10%);
+      border-radius: 1.5rem;
+      corner-shape: bevel;
+      // box-shadow: 0 6px 0 0 ab.$color-10;
+    }
+  }
+  &__caption {
+    display: flex;
+    justify-content: center;
+    margin-block-end: .5rem;
+    margin-inline: auto;
+    font-size: 2rem;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-decoration-style: double;
+    text-underline-offset: 10px;
+  }
+  &__navigation {
+    padding: 5px 10px 10px 10px;
+  }
+}

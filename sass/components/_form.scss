@@ -1,0 +1,55 @@
+@use "../abstracts" as ab;
+
+
+.form {
+  &__fieldset {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    padding: .5rem .825rem;
+    border: none;
+    border-bottom: 10px groove ab.$color-8;
+  }
+  
+  &__group {
+    flex: 1 0 100%;
+  }
+
+  &__label {
+    font-size: 1.125rem;
+    text-transform: capitalize;
+  }
+
+  &__input {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 0.5rem;
+    font-size: 1.125rem;
+    font-weight: bold;
+    line-height: 1.2;
+
+    &::placeholder {
+      font-style: italic;
+    }
+  }
+
+  &__actions {
+    margin-inline: auto;
+    width: 100%;
+    margin-block: .325rem;
+  }
+
+  &__button {
+    width: 100%;
+    margin: 0 !important;
+    & > span {
+      display: block;
+      width: 100%;
+      font-weight: 800;
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      word-spacing: 8px;
+    }
+  }
+}

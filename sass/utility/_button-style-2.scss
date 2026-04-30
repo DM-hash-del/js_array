@@ -1,0 +1,51 @@
+@use "../abstracts" as ab;
+
+/* From Uiverse.io by cybrejon */ 
+.riser-btn {
+  // color: rgba(255, 255, 255, 0.692);
+  color: ab.$color-10;
+  padding: 2px 5px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-shadow: 0 0 20px rgba(255, 255, 255, 0.397);
+  // background: rgba(255, 255, 255, 0.068);
+  background: ab.$color-5;
+  overflow: hidden;
+  // font-size: 0.9rem;
+  // font-weight: 600;
+  gap: 8px;
+  border-radius: 5px;
+  margin: 0 5px;
+  border: 1px solid transparent;
+  box-shadow: 0 4px rgba(ab.$color-6, 0.823);
+  transform: translateY(2px);
+  transition: 0.3s ease-in-out;
+}
+
+.riser-btn:hover {
+  border-color: rgba(255, 255, 255, 0.623);
+  border-bottom: transparent;
+  // border-color: ab.$color-1;
+  // background: linear-gradient(
+  //   to bottom,
+  //   rgba(255, 255, 255, 0.144),
+  //   rgba(255, 255, 255, 0.247),
+  //   rgba(255, 255, 255, 0.39)
+  // );
+  background: linear-gradient(
+    to bottom,
+    ab.$color-5,
+    ab.$color-5,
+    rgba(ab.$color-9, .1)
+  );
+
+  // box-shadow: 0 6px rgba(255, 255, 255, 0.623);
+  box-shadow: 0 2px rgba(ab.$color-10, 0.623);
+  transform: translateY(2px);
+}
+
+.riser-btn:active {
+  transform: translateY(4px);
+  box-shadow: none;
+}
