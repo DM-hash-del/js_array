@@ -1,61 +1,110 @@
 @use "../abstracts" as ab;
 @use "sass:color";
 
-body {
-  background-color: #646464;
-}
-.app__header {
-  margin: auto;
-}
-.header__title {
-  text-align: center;
-}
 
-.collections {
-  border-left: 10px double ab.$color-8;
-  border-top: 10px double ab.$color-8;
-  border-bottom: 10px double ab.$color-8;
-  border-top-left-radius: 1rem;
-  border-bottom-left-radius: 1rem;
-  corner-right-shape: squircle;
-  background-color: color.adjust(ab.$color-5, $lightness: -20%);
-  box-shadow: 0 0 0 5px color.adjust(ab.$color-8, $lightness: -15%);
-}
-
-.viewer {
-  padding: 7px;
-  border-left: none;
-  border-right: 10px double ab.$color-8;
-  border-top: 10px double ab.$color-8;
-  border-bottom: 10px double ab.$color-8;
-  border-top-right-radius: 1rem;
-  border-bottom-right-radius: 1rem;
-  corner-right-shape: squircle;
-  background-color: color.adjust(ab.$color-5, $lightness: -20%);
-  box-shadow: 5px 0 0 5px color.adjust(ab.$color-8, $lightness: -15%);
-  &__container {
-    padding: 10px;
+.app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 20px;
+  &__header {
+    flex: 1 0 100%;
+    margin-inline: auto;
+    margin-block-end: 25px;
+    font-family: "Alata", sans-serif;
   }
-  &__image-wrapper {
-    & > img {
-      border: 6px double color.adjust(ab.$color-8, $lightness: -10%);
-      border-radius: 1.5rem;
-      corner-shape: bevel;
-      // box-shadow: 0 6px 0 0 ab.$color-10;
+  &__main {
+    flex: 1 0 100%;
+    font-family: "Alata", sans-serif;
+    display: flex;
+    flex-direction: column;
+    @include ab.min(1200px) {
+      flex-direction: row-reverse;
     }
   }
-  &__caption {
-    display: flex;
-    justify-content: center;
-    margin-block-end: .5rem;
+  &__footer {
+    flex: 1 0 100%;
     margin-inline: auto;
-    font-size: 2rem;
-    text-decoration: underline;
-    text-decoration-thickness: 2px;
-    text-decoration-style: double;
-    text-underline-offset: 10px;
+    margin-block-end: 40px;
+    font-family: "Alata", sans-serif;
   }
-  &__navigation {
-    padding: 5px 10px 10px 10px;
+}
+
+.previous-btn {
+  @include ab.navBtns;
+  text-transform: uppercase;
+  transition: translateX .3 ease-in-out;
+  &:active {
+    transform: translateX(-5px);
   }
+}
+.next-btn {
+  @include ab.navBtns;
+  text-transform: uppercase;
+  transition: translateX .3 ease-in-out;
+  &:active {
+    transform: translateX(5px);
+  }
+}
+.assign-btn {
+  @include ab.navBtns;
+  position: relative;
+  anchor-name: --assign-btn;
+  text-transform: uppercase;
+  color: red;
+  transition: color .3s ease-in-out;
+  &:active {
+    color: red;
+    font-variation-settings: 'FILL' 1;
+  }
+}
+.collection-warning--absent {
+  visibility: hidden;
+  position: absolute;
+  position-anchor: --assign-btn;
+  position-area: center;
+  width: 350px;
+  background-color: antiquewhite;
+  padding: 15px;
+  border: 2px solid red;
+  border-radius: 10px;
+  corner-shape: bevel;
+  font-size: 1.2rem;
+  line-height: 1;
+  text-align: center;
+  text-transform: uppercase;
+}
+.collection-warning--inactive {
+  visibility: hidden;
+  position: absolute;
+  position-anchor: --assign-btn;
+  position-area: center;
+  width: 350px;
+  background-color: antiquewhite;
+  padding: 15px;
+  border: 2px solid red;
+  border-radius: 10px;
+  corner-shape: bevel;
+  font-size: 1.2rem;
+  line-height: 1;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.active {
+  color: black;
+  box-shadow: 0px 0px 5px 1px rgb(57, 230, 14);
+  background-color: rgb(35, 158, 4);
+}
+
+.inactive {
+  color: black;
+  box-shadow: 0px 0px 5px 1px rgb(241, 28, 28);
+  background-color: rgb(230, 14, 14);
+}
+
+.alata-regular {
+  font-family: "Alata", sans-serif;
+  font-weight: 400;
+  font-style: normal;
 }

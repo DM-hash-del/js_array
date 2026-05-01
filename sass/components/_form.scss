@@ -1,55 +1,76 @@
 @use "../abstracts" as ab;
-
+@use "sass:color";
 
 .form {
+  padding: 5px;
+  background-color: ab.$color-5;
+  border-radius: 4px;
+  corner-shape: bevel;
   &__fieldset {
+    border-right: none;
+    border-left: none;
+    border-top: none;
+    max-width: calc(992px / 2);
+    margin-inline: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  &__legend {
+    display: none;
+    font-size: 1.3rem;
+    line-height: 1;
+    letter-spacing: 2px;
+    word-spacing: 6px;
+  }
+  &__group {
     display: flex;
     flex-direction: row;
     flex-wrap: wrap;
-    padding: .5rem .825rem;
-    border: none;
-    border-bottom: 10px groove ab.$color-8;
   }
-  
-  &__group {
-    flex: 1 0 100%;
-  }
-
   &__label {
-    font-size: 1.125rem;
+    flex: 1 0 100%;
+    padding-block-start: 5px;
     text-transform: capitalize;
+    font-size: 1.1rem;
+    text-align: center;
   }
-
   &__input {
-    box-sizing: border-box;
-    width: 100%;
-    padding: 0.5rem;
-    font-size: 1.125rem;
-    font-weight: bold;
-    line-height: 1.2;
-
-    &::placeholder {
-      font-style: italic;
+    flex: 1 0 100%;
+    padding-inline: 10px;
+    padding-block: 5px;
+    border: none;
+    border-radius: 8px;
+    corner-shape: squircle;
+    &:focus-visible {
+      outline: none;
+    }
+    &:user-invalid:not(:placeholder-shown) {
+      border: 1px solid red;
     }
   }
-
   &__actions {
-    margin-inline: auto;
-    width: 100%;
-    margin-block: .325rem;
+    display: flex;
+    flex-direction: row;
   }
-
   &__button {
-    width: 100%;
-    margin: 0 !important;
+    flex: 1 0 100%;
+    @include ab.navBtns{
+      border-color: #fff;
+    };
     & > span {
-      display: block;
-      width: 100%;
-      font-weight: 800;
-      text-align: center;
+      font-size: 1.25rem;
       text-transform: uppercase;
       letter-spacing: 2px;
-      word-spacing: 8px;
     }
   }
+}
+
+.form__error {
+  display: none;
+}
+
+.form__input:user-invalid:not(:placeholder-shown) ~ .form__error {
+  display: block;
+  color: red;
 }

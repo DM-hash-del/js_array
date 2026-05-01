@@ -6,45 +6,17 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0"
     />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alata&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+
     <link
       rel="stylesheet"
       href="css/main.css"
     />
     <title>Image Collections App</title>
     <style>
-      .app__main {
-        display: flex;
-        flex-direction: row-reverse;
-        justify-content: center;
-      }
-
-      .collections {
-        min-width: 550px;
-        max-width: 550px;
-      }
-
-      .viewer {
-        min-width: 550px;
-        max-width: 550px;
-      }
-      .viewer__image-wrapper {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-      }
-      .viewer__navigation {
-        display: flex;
-        flex-direction: row;
-        flex-wrap: nowrap;
-        justify-content: space-evenly;
-      }
-
-      .app__footer {
-        margin: auto;
-      }
-      .footer__text {
-        text-align: center;
-      }
     </style>
   </head>
 
@@ -75,13 +47,19 @@
           </div>
           <div class="viewer__navigation">
             <div class="viewer__navigation-btn">
-              <button class="previous-btn riser-btn">&lt;&lt;</button>
+              <button class="previous-btn material-symbols-outlined">arrow_back</button>
             </div>
             <div class="viewer__navigation-btn">
-              <button class="assign-btn riser-btn">Assign</button>
+              <button class="assign-btn material-symbols-outlined">favorite</button>
+              <div class="collection-warning--absent">
+                <span>No Available Collection!</span>
+              </div>
+              <div class="collection-warning--inactive">
+                <span></span>
+              </div>
             </div>
             <div class="viewer__navigation-btn">
-              <button class="next-btn riser-btn">&gt;&gt;</button>
+              <button class="next-btn material-symbols-outlined">arrow_forward</button>
             </div>
           </div>
         </section>
@@ -102,7 +80,7 @@
                   <label
                     for="email"
                     class="form__label"
-                    >Email address</label
+                    >Enter an Email address</label
                   >
                   <input
                     type="email"
@@ -116,13 +94,13 @@
                   <span
                     class="form__error"
                     aria-live="polite"
-                  ></span>
+                  >Invalid email address</span>
                 </div>
                 <!-- Submit -->
                 <div class="form__actions">
                   <button
                     type="submit"
-                    class="form__button riser-btn"
+                    class="form__button"
                   >
                     <span>Create Collection</span>
                   </button>

@@ -85,11 +85,12 @@ class Collection {
 
     const caption = document.createElement('figcaption');
     caption.classList.add('collection__caption');
-    caption.textContent = `Author, ${image.author}`;
+    caption.innerHTML = `Author,<br/> ${image.author}`;
 
     const deleteBtn = document.createElement('button');
     deleteBtn.classList.add('collection__delete-btn');
-    deleteBtn.textContent = 'delete';
+    deleteBtn.classList.add('material-symbols-outlined');
+    deleteBtn.textContent = 'delete_forever';
     deleteBtn.dataset.imgId = image.id;
 
     figure.append(deleteBtn, imgEl, caption);
@@ -121,13 +122,16 @@ class Collection {
     // const statusSwitchBtn = document.createElement('button');
     // statusSwitchBtn.classList.add('collection__status-switch-btn');
     // statusSwitchBtn.textContent = 'switch';
-    
+
     // status switch button
     const label = document.createElement('label');
     label.classList.add('switch');
 
     const input = document.createElement('input');
-    input.classList.add('collection__status-switch-btn', 'collection__status-toggle');
+    input.classList.add(
+      'collection__status-switch-btn',
+      'collection__status-toggle'
+    );
     input.type = 'checkbox';
     input.checked = !!this.isActive;
 
@@ -159,12 +163,15 @@ class Collection {
 
     label.append(input, slider);
 
-
+    // const warningSpan = document.createElement('span');
+    // warningSpan.classList.add('material-symbols-outlined');
+    // warningSpan.classList.add('warning-icon');
+    // warningSpan.textContent = 'exclamation';
 
     const deleteCollectionBtn = document.createElement('button');
     deleteCollectionBtn.classList.add('collection__delete-collection-btn');
-    deleteCollectionBtn.classList.add('riser-btn');
-    deleteCollectionBtn.textContent = "delete collection";
+    // deleteCollectionBtn.classList.add('riser-btn');
+    deleteCollectionBtn.textContent = 'delete collection';
 
     statusContainer.appendChild(status);
     statusContainer.appendChild(label); // switch button
@@ -197,6 +204,7 @@ formSubmit.addEventListener('submit', (e) => {
 
   if (!isValid || appState.collections.has(userEmail)) {
     console.error('collection not created');
+    document.getElementById('email').focus();
     return;
   }
 
@@ -330,6 +338,53 @@ assignBtn.addEventListener('click', () => {
   currentImage = appState.collections.get('global').images[appState.index];
   // console.log('current Image in main viewer: ', currentImage);
 
+  // check for missing collection -> warn and focus collection creation input
+  if (appState.collections.size === 1) {
+    const noColWarning = document.querySelector('.collection-warning--absent');
+    const inputEl = document.getElementById('email');
+    noColWarning.textContent = 'No Collection Created!';
+
+    noColWarning.style.visibility = 'visible';
+    inputEl.focus();
+
+    setTimeout(() => {
+      console.log('timeout started');
+      noColWarning.style.visibility = 'hidden';
+    }, 3000);
+    return;
+  }
+
+
+  // Check for active collection -> display warning
+  let isAnyActive = false;
+
+  for (const obj of appState.collections.values()) {
+    if (obj.isActive && obj.type === 'user') {
+      isAnyActive = true;
+      break;
+    }
+  }
+
+  if (!isAnyActive) {
+    const noColWarning = document.querySelector('.collection-warning--absent');
+    const inputEl = document.getElementById('email');
+    noColWarning.textContent = 'No Active Collection';
+
+    noColWarning.style.visibility = 'visible';
+
+    setTimeout(() => {
+      console.log('timeout started');
+      noColWarning.style.visibility = 'hidden';
+      // This feels awful :D
+      document.querySelector('[data-collection-id]').scrollIntoView({
+        behavior: 'smooth',
+        block: 'center',
+      });
+    }, 3000);
+    
+    return;
+  }
+
   appState.collections.forEach((collection) => {
     if (collection.type === 'user' && collection.isActive) {
       collection.addImage(currentImage);
@@ -348,7 +403,9 @@ collectionContainer.addEventListener('click', (e) => {
   // If user clicks the visual switch (label/slider) capture it and route to the checkbox
   const switchLabel = e.target.closest('.switch');
   if (switchLabel) {
-    const checkbox = switchLabel.querySelector('input[type="checkbox"].collection__status-toggle, input[type="checkbox"].collection__status-switch-btn');
+    const checkbox = switchLabel.querySelector(
+      'input[type="checkbox"].collection__status-toggle, input[type="checkbox"].collection__status-switch-btn'
+    );
     if (checkbox) {
       handleToggleCollectionStatus(checkbox);
       return;
@@ -544,7 +601,6 @@ function handleLoad() {
     appState.isLoading = false;
   }
 }
-
 
 // =====================
 // CONSOLE TEST HELPERS

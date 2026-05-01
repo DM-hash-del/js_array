@@ -1,0 +1,120 @@
+@use "../abstracts" as ab;
+@use "sass:color";
+
+.collection {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  max-width: 350px;
+  padding-block: 25px;
+  padding-inline: 25px;
+  border: 2px solid ab.$color-5;
+  border-radius: 4px;
+  corner-shape: bevel;
+  // margin-block-end: 45px;
+  @include ab.min(556px) {
+    max-width: 500px;
+  }
+
+  // collection header
+  &__header {
+    flex: 1 0 100%;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: flex-start;
+    padding-block: 10px;
+    border-bottom: 2px solid ab.$color-5;
+    border-top: 2px solid ab.$color-5;
+    margin-block-end: 10px;
+  }
+  &__title {
+    flex: 1 0 70%;
+    line-height: 1;
+  }
+  &__status {
+    flex: 0 1 30%;
+    max-width: 65px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    & > span { // probably just turn off on mobile?
+      display: none;
+      min-width: 48px;
+      padding: 2px;
+      border: 2px solid black;
+      border-bottom: none;
+      border-top-left-radius: 4px;
+      border-top-right-radius: 4px;
+      font-size: .525rem;
+      text-align: center;
+      line-height: 1;
+      text-transform: uppercase;
+    }
+  }
+  &__delete-collection-btn {
+    flex: 0 0 55%;
+    max-width: 200px;
+    margin-block-start: 8px;
+    font-size: .825rem;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+
+  // Images contianer
+  &__images {
+    flex: 1 1 350px;
+    max-width: 992px;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    overflow: hidden;
+    overflow-x: scroll;
+    padding-block-start: 10px;
+    padding-block-end: 20px;
+  }
+  &__image-item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-inline-end: 15px;
+    min-width: 100px;
+    border-bottom: 3px solid ab.$color-10;
+    border-bottom-right-radius: 4px;
+    border-bottom-left-radius: 4px;
+    corner-shape: bevel;
+    line-height: 1;
+    &:hover .collection__delete-btn {
+      visibility: visible;
+    }
+    & > img {
+      anchor-name: --thumbnail-img;
+      width: 100px;
+      height: auto;
+      border: 2px solid ab.$color-5;
+      border-radius: 4px;
+      corner-shape: bevel;
+    }
+  }
+  &__delete-btn {
+    position: absolute;
+    position-anchor: --thumbnail-img;
+    top: anchor(top);
+    left: anchor(left);
+    color: red;
+    font-weight: 900;
+    line-height: 1;
+    // visibility: hidden; // turn back on when styled // leave off on mobile
+  }
+  &__caption {
+    display: inline-block;
+    width: 100%;
+    // background-color: ab.$color-5;
+    padding: 4px;
+    text-align: center;
+    font-size: .825rem;
+  }
+}

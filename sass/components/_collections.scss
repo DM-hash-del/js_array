@@ -1,0 +1,26 @@
+@use "../abstracts" as ab;
+
+.collections {
+  flex: 0 1 350px;
+  max-width: 992px;
+  display: flex;
+  flex-direction: column;
+  margin-block-start: 25px;
+  @include ab.min(1200px) {
+    margin-block-start: 0;
+  }
+  &__form-wrapper {
+    padding: 5px;
+    border: 2px solid ab.$color-6;
+  }
+  &__list {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+    padding: 5px;
+    border: 2px solid black;
+    // background-color: ab.$color-5;
+    margin-block-start: 25px;
+  }
+}
