@@ -302,10 +302,8 @@ ol[role=list] {
   .collections {
     margin-block-start: 0;
     min-width: 520px;
+    margin-inline-end: 5px;
   }
-}
-.collections__form-wrapper {
-  padding: 5px;
 }
 .collections__list {
   display: flex;

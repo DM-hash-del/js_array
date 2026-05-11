@@ -9,9 +9,7 @@
   @include ab.min(1200px) {
     margin-block-start: 0;
     min-width: 520px;
-  }
-  &__form-wrapper {
-    padding: 5px;
+    margin-inline-end: 5px;
   }
   &__list {
     display: flex;
