@@ -38,12 +38,24 @@ class Collection {
   }
 
   addImage(image) {
-    if (this.images.some((classImage) => classImage.id === image.id)) {
-      return true;
-    };
+    // if (this.images.some((classImage) => classImage.id === image.id)) {
+    //   return;
+    // };
+    const dupeCheck = this.isDuplicate(image);
+    if (dupeCheck.isDupe) return dupeCheck;
+    
     this.images.push({ id: image.id, author: image.author });
     this.renderImage(image);
     handleSave();
+    // return {dupe: true, collection: this.id};
+  }
+
+  isDuplicate(image) {
+    const isDupe = this.images.some((classImage) => classImage.id === image.id);
+    return {
+      isDupe: isDupe,
+      collection: this.id,
+    }
   }
 
   removeImage(id) {
@@ -389,10 +401,11 @@ assignBtn.addEventListener('click', () => {
 
   appState.collections.forEach((collection) => {
     if (collection.type === 'user' && collection.isActive) {
-      const isDuplicate = collection.addImage(currentImage);
-      if (isDuplicate) {
-        const noColWarning = document.querySelector('.collection-warning--absent');
-        noColWarning.textContent = 'Duplicate Assignment Prevented';
+      const result = collection.addImage(currentImage);
+      if (!result) return;
+      if (result.isDupe) {
+        const noColWarning = document.querySelector('.collection-warning--duplicate');
+        noColWarning.textContent = `Duplicate Assignment on ${result.collection} prevented`;
         noColWarning.style.visibility = 'visible';
         setTimeout(() => {
           console.log('timeout started');
