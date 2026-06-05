@@ -203,6 +203,12 @@ ol[role=list] {
   font-size: 0.825rem;
   line-height: 1;
   text-transform: uppercase;
+  transition: all 0.3 ease;
+}
+.collection__delete-collection-btn:hover {
+  color: red;
+  background-color: #000;
+  transform: scale(1.1);
 }
 .collection__images {
   flex: 1 1 350px;
@@ -291,6 +297,11 @@ ol[role=list] {
   justify-content: center;
 }
 
+.material-symbols-outlined:hover {
+  color: #fff;
+  background-color: #000;
+}
+
 .collections {
   flex: 0 1 350px;
   min-width: 350px;
@@ -319,6 +330,7 @@ ol[role=list] {
   flex-direction: column;
   align-items: center;
   margin: 20px;
+  background-color: rgba(0, 0, 0, 0.3);
 }
 .app__header {
   flex: 1 0 100%;
@@ -408,6 +420,23 @@ ol[role=list] {
 }
 
 .collection-warning--inactive {
+  visibility: hidden;
+  position: absolute;
+  position-anchor: --assign-btn;
+  position-area: center;
+  width: 350px;
+  background-color: antiquewhite;
+  padding: 15px;
+  border: 2px solid red;
+  border-radius: 10px;
+  corner-shape: bevel;
+  font-size: 1.2rem;
+  line-height: 1;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.collection-warning--duplicate {
   visibility: hidden;
   position: absolute;
   position-anchor: --assign-btn;

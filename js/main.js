@@ -38,7 +38,9 @@ class Collection {
   }
 
   addImage(image) {
-    if (this.images.some((classImage) => classImage.id === image.id)) return;
+    if (this.images.some((classImage) => classImage.id === image.id)) {
+      return true;
+    };
     this.images.push({ id: image.id, author: image.author });
     this.renderImage(image);
     handleSave();
@@ -387,7 +389,16 @@ assignBtn.addEventListener('click', () => {
 
   appState.collections.forEach((collection) => {
     if (collection.type === 'user' && collection.isActive) {
-      collection.addImage(currentImage);
+      const isDuplicate = collection.addImage(currentImage);
+      if (isDuplicate) {
+        const noColWarning = document.querySelector('.collection-warning--absent');
+        noColWarning.textContent = 'Duplicate Assignment Prevented';
+        noColWarning.style.visibility = 'visible';
+        setTimeout(() => {
+          console.log('timeout started');
+          noColWarning.style.visibility = 'hidden';
+        }, 3000);
+      }
       // console.log(`Assigned image ${currentImage.id} to ${collection.id}`);
     }
   });

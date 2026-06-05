@@ -7,6 +7,7 @@
   flex-direction: column;
   align-items: center;
   margin: 20px;
+  background-color: rgba($color: #000000, $alpha: .3);
   &__header {
     flex: 1 0 100%;
     margin-inline: auto;
@@ -75,6 +76,22 @@
   text-transform: uppercase;
 }
 .collection-warning--inactive {
+  visibility: hidden;
+  position: absolute;
+  position-anchor: --assign-btn;
+  position-area: center;
+  width: 350px;
+  background-color: antiquewhite;
+  padding: 15px;
+  border: 2px solid red;
+  border-radius: 10px;
+  corner-shape: bevel;
+  font-size: 1.2rem;
+  line-height: 1;
+  text-align: center;
+  text-transform: uppercase;
+}
+.collection-warning--duplicate {
   visibility: hidden;
   position: absolute;
   position-anchor: --assign-btn;
